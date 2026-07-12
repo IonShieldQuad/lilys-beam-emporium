@@ -72,7 +72,7 @@
 	<mod-append:customShip name="LILY_PLAYER_SIREN_TRANSPORT_2">
 		<hiddenAug>SHIP_SIREN</hiddenAug>
 		<hiddenAug>FOR_MULTIVERSE</hiddenAug>
-		<hiddenAug>UPG_LILY_INFUSION_CHAOTIC_UNLOCK</hiddenAug>
+		<!-- <hiddenAug>UPG_LILY_INFUSION_CHAOTIC_UNLOCK</hiddenAug> -->
 		<crewLimit>12</crewLimit>
 		<systemLimit>10</systemLimit>
 	</mod-append:customShip>

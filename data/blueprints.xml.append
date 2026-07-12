@@ -3459,7 +3459,7 @@ The excessive nitrogen gas also upsets the atmospheric balance.</desc>
         <breachChance>0</breachChance>
         <stun>3</stun>
         <lockdown>1</lockdown>
-        <cooldown>15</cooldown>
+        <cooldown>17</cooldown>
         <color>
             <r>50</r>
             <g>167</g>
@@ -3540,7 +3540,7 @@ The excessive nitrogen gas also upsets the atmospheric balance.</desc>
         <breachChance>0</breachChance>
         <stun>3</stun>
         <lockdown>1</lockdown>
-        <cooldown>15</cooldown>
+        <cooldown>17</cooldown>
         <color>
             <r>50</r>
             <g>167</g>
@@ -3655,9 +3655,34 @@ Conservative weapons use no power on their own but require the system itself to 
     <sysDamage>0</sysDamage>
     <fireChance>0</fireChance>
     <breachChance>0</breachChance>
-    <cooldown>10</cooldown>
-    <power>2</power>
+    <cooldown>12</cooldown>
+    <power>3</power>
     <cost>70</cost>
+    <bp>2</bp>
+    <rarity>0</rarity>
+    <length>1</length>
+    <image>beam_contact</image>
+    <launchSounds>
+        <sound>lily_lams_1</sound>
+    </launchSounds>
+    <weaponArt>lily_focus_ciws</weaponArt>
+    <iconImage>beam</iconImage>
+</weaponBlueprint>
+
+<weaponBlueprint name="LILY_FOCUS_CIWS_EFF">
+    <type>BEAM</type>
+    <tip>tip_focus</tip>
+    <title>Beam C.I.W.S. ††</title>
+    <short>C.I.W.S. ††</short>
+    <desc>This beam weapon is equipped with a unique omnidirectional infrared emitter as well as an advanced targeting suite. It's effective at shooting down incoming missiles and drones, but performs poorly against other ships.</desc>
+    <tooltip>1 Damage pinpoint.</tooltip>
+    <damage>1</damage>
+    <sysDamage>0</sysDamage>
+    <fireChance>0</fireChance>
+    <breachChance>0</breachChance>
+    <cooldown>12</cooldown>
+    <power>1</power>
+    <cost>150</cost>
     <bp>2</bp>
     <rarity>0</rarity>
     <length>1</length>
@@ -7707,7 +7732,7 @@ Deals 1 hull damage to breached rooms.</desc>
 <shipBlueprint name="LILY_PLAYER_SIREN_TRANSPORT_2" layout="lily_player_siren_transport_2" img="lily_player_siren_transport_2">
     <class>Siren Transport</class>
     <name>Parthenope</name>
-    <desc>Fully embracing chaos, this ship is equipped with artillery that fires 1 out of 8 different beams completely at random.</desc>
+    <desc>Fully embracing chaos, this ship is equipped with artillery that fires 1 out of 10 different beams completely at random.</desc>
     <unlock id="ship_LILY_SIREN_TRANSPORT_2_unlock"/>
     <systemList>
         <artillery power="1" room="15" start="true" weapon="LILY_SIREN_TRANSPORT_B_ARTILLERY" img="room_artillery" />
@@ -7718,7 +7743,7 @@ Deals 1 hull damage to breached rooms.</desc>
                 <number>0</number>
             </slot>
         </clonebay>
-        <lily_infusion_bay power="1" room="14" start="true" img="room_lily_infusion_5"/>
+        <!-- <lily_infusion_bay power="1" room="14" start="true" img="room_lily_infusion_5"/> -->
         <doors power="1" room="8" start="true" img="room_doors_9">
             <slot>
                 <direction>right</direction>
@@ -7758,12 +7783,12 @@ Deals 1 hull damage to breached rooms.</desc>
                 <number>0</number>
             </slot>
         </shields>
-        <lily_ablative_armor power="2" max="8" room="7" start="true" img="room_lily_ablative_armor_13">
+        <!-- <lily_ablative_armor power="2" max="8" room="7" start="true" img="room_lily_ablative_armor_13">
             <slot>
                 <direction>up</direction>
                 <number>0</number>
             </slot>
-        </lily_ablative_armor>
+        </lily_ablative_armor> -->
         <teleporter power="1" room="11" start="true" />
         <temporal power="1" room="5" start="true" img="room_temporal_3" />
         <weapons power="3" room="9" start="true" img="room_weapons_12">
@@ -7850,7 +7875,7 @@ Deals 1 hull damage to breached rooms.</desc>
             </slot>
         </weapons>
 
-        <lily_system_bracers power="3" room="13" start="true" img="room_bracers_2" />
+        <!-- <lily_system_bracers power="3" room="13" start="true" img="room_bracers_2" /> -->
 
 
     </systemList>

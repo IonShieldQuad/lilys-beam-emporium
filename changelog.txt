@@ -1,4 +1,13 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.6.4
+Date: 2026-07-12
+  Changes:
+    - Nerfed CIWS (power 2 -> 3, cd 10 -> 12).
+    - Nerfed Polaris (cd 15 -> 17).
+    - Removed Lily's Innovations systems from ships. (As they are reported to cause crashes if LI is not installed)
+    - They will be re-added later as a part of LI instead.
+    - Various minor big fixes.
+---------------------------------------------------------------------------------------------------
 Version: 1.6.3
 Date: 2026-03-14
   Changes:

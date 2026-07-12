@@ -16,6 +16,10 @@ local defense_types = {
 }
 
 local ciwsRenderBeams = {}
+local ciws = {}
+
+ciws["LILY_FOCUS_CIWS"] = true
+ciws["LILY_FOCUS_CIWS_EFF"] = true
 
 --script.on_init(function ()
 --    ciwsRenderBeams = {}
@@ -247,7 +251,7 @@ script.on_internal_event(Defines.InternalEvents.DAMAGE_BEAM,
                             shipManager:DamageHull(disintegrators[weaponName], false)
                         end
                         --]]
-                        
+
                         local breaches = shipManager.ship:GetHullBreaches(true)
                         local found = false
                         for breach in vter(breaches) do
@@ -534,7 +538,7 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
             origBeam.target2 = beam.target2
             origBeam.length = beam.length
             origBeam.speed_magnitude = beam.speed_magnitude
-            origBeam.color = beam.color            
+            origBeam.color = beam.color
         else
             projectile.speed_magnitude = beam.speed_magnitude / beam.length
         end
@@ -556,11 +560,11 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
                     artis:size()
                     sm:StartFire(artis[math.random(artis:size()) - 1].roomId)
                 end
-            else                 
+            else
                 if sm:HasSystem(Hyperspace.ShipSystem.NameToSystemId("weapons")) then
                     sm:StartFire(sm.weaponSystem.roomId)
                 end
-            end 
+            end
         end
     end
 
@@ -681,7 +685,7 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
         else
             projectile.position.x = projectile.position.x + offset2
         end
-        
+
         local spaceManager = Hyperspace.App.world.space
         local tgt1 = projectile.target
         local tgt2 = Hyperspace.Pointf(tgt1.x, tgt1.y + 1)
@@ -834,7 +838,7 @@ script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projec
 
 
     if weapon.blueprint and (weapon.blueprint.name == "LILY_BEAM_SCISSORS" or weapon.blueprint.name == "LILY_BEAM_SCISSORS_PLAYER") then
-    
+
         local offset2 = Hyperspace.Pointf(13, 0)
         if weapon.mount.mirror then offset2.x = -offset2.x end
         if weapon.mount.rotate then
@@ -1095,7 +1099,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(ship)
             local valid = true
             if not chargersMaxCharges[weapon and weapon.blueprint and weapon.blueprint.name] then
                 valid = false
-            end 
+            end
             if valid then--and weapon.weaponVisual.boostLevel + 1 ~= 0 and weapon.weaponVisual.boostLevel + 1 < chargersMaxCharges[weapon and weapon.blueprint and weapon.blueprint.name] then
                 local cdBoost = cooldownChargers[weapon and weapon.blueprint and weapon.blueprint.name]
                 if cdBoost then
@@ -1180,7 +1184,7 @@ script.on_internal_event(Defines.InternalEvents.WEAPON_RENDERBOX,
         return Defines.Chain.CONTINUE, chargeString, damageString, shotLimitString
     end)
 
-script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager) 
+script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
 
 
     --Thanks Nauter for this code :)
@@ -1218,7 +1222,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
         for weapon in vter(shipManager.weaponSystem.weapons) do
             ---@type Hyperspace.ProjectileFactory
             weapon = weapon
-            if weapon and weapon.powered and weapon.blueprint.name == "LILY_FOCUS_CIWS" then
+            if weapon and weapon.powered and ciws[weapon.blueprint.name] then
                 if not userdata_table(weapon, "mods.lilybeams.ciws").delay then
                     userdata_table(weapon, "mods.lilybeams.ciws").delay = 0
                 end
@@ -1227,10 +1231,10 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
                 userdata_table(weapon, "mods.lilybeams.ciws").delay = delay
                 local ready = weapon.weaponVisual.anim.currentFrame >= 4 and delay <= 0
 
-                
+
                 local firingPoint = weapon.mount.position + weapon.localPosition + weapon.weaponVisual.fireMountVector
                 local firingPointf = Hyperspace.Pointf(firingPoint.x, firingPoint.y)
-                
+
                 if ready then
                     local spaceManager = Hyperspace.App.world.space
                     local otherShipManager = Hyperspace.ships(1 - shipManager.iShipId)
@@ -1270,7 +1274,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
                             target.velocity.y / (18.333 * time_increment(true)))
                         end
                     end
-                    
+
                     if #targets > 0 then
                         local target = targets[math.random(#targets)]
                         ---@type Hyperspace.Pointf
@@ -1288,7 +1292,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
                             shipManager.iShipId,
                             1, -1
                         )--]]
-                        local beam = 
+                        local beam =
                         {
                             position = firingPointf,
                             target = location,
@@ -1312,7 +1316,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
                             Hyperspace.Blueprints:GetWeaponBlueprint("LILY_FOCUS_CIWS_PROJ"),
                             "lily_invisible",
                             false,
-                            location, 
+                            location,
                             shipManager.iShipId,
                             shipManager.iShipId,
                             intercept,
@@ -1367,7 +1371,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
 
                 end
 
-            
+
             end
 
         end
@@ -1376,7 +1380,7 @@ script.on_internal_event(Defines.InternalEvents.SHIP_LOOP, function(shipManager)
 
 
 
-    
+
 end)
 
 
@@ -1390,7 +1394,7 @@ script.on_render_event(Defines.RenderEvents.SHIP, function(ship)
 
         --print("_", _)
         if ship.iShipId == beamData.space then
-            
+
             if beamData.lifetime > 0 then
                 --Graphics.CSurface.GL_PushMatrix()
                 --if beamData.space == 0 then
@@ -1423,9 +1427,10 @@ end, function () end)
 local preigniteWeapons = {}
 
 preigniteWeapons["LILY_FOCUS_CIWS"] = true
+preigniteWeapons["LILY_FOCUS_CIWS_EFF"] = true
 
 script.on_internal_event(Defines.InternalEvents.JUMP_ARRIVE, function (shipManager)
-    
+
     if shipManager then
         if shipManager.weaponSystem and shipManager.weaponSystem.weapons then
             for weapon in vter(shipManager.weaponSystem.weapons) do
@@ -1439,3 +1444,24 @@ script.on_internal_event(Defines.InternalEvents.JUMP_ARRIVE, function (shipManag
     end
 
 end)
+
+--[[
+script.on_internal_event(Defines.InternalEvents.PROJECTILE_FIRE, function(projectile, weapon)
+    if weapon.blueprint and weapon.blueprint.name and weapon.blueprint.name == "YOUR_MISSILE_LAUNCHER_ID_HERE" then
+        local fireAgain = math.random() > 0.5
+        while fireAgain do
+            fireAgain = math.random() > 0.5
+            local spaceManager = Hyperspace.App.world.space
+            local proj = spaceManager:CreateMissile(
+                weapon.blueprint,
+                projectile.position,
+                projectile.currentSpace,
+                projectile.ownerId,
+                projectile.target,
+                projectile.destinationSpace,
+                projectile.heading)
+            ---@cast projectile Hyperspace.Missile 
+        end
+    end
+end)
+]]--
